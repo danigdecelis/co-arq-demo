@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CO ARQ - Arquitectura y Diseño en Asuncion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --slate: #5A6070;
+      --slate-dark: #3E4452;
+      --slate-darker: #2A2F38;
+      --copper: #B87942;
+      --copper-light: #D4924F;
+      --copper-pale: rgba(184, 121, 66, 0.10);
+      --light-grey: #F2F3F5;
+      --mid-grey: #E0E3E8;
+      --dark-grey: #1C2028;
+      --white: #FFFFFF;
+      --off-white: #F8F9FA;
+      --text-body: #7A8290;
+      --text-muted: #AAB0BC;
+      --border: rgba(90, 96, 112, 0.2);
+      --border-copper: rgba(184, 121, 66, 0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 300;
+      background: var(--white);
+      color: var(--text-body);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(28, 32, 40, 0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(184, 121, 66, 0.2);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--white);
+    }
+
+    .nav-logo span {
+      color: var(--copper-light);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-tagline {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .nav-cta {
+      background: transparent;
+      border: 1px solid var(--copper);
+      color: var(--copper-light);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 9px 20px;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .nav-cta:hover {
+      background: var(--copper);
+      color: var(--white);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: var(--dark-grey);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 120px 5% 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(184,121,66,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184,121,66,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    .hero-bg-circle {
+      position: absolute;
+      top: 10%;
+      right: 5%;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      border: 1px solid rgba(184,121,66,0.08);
+    }
+
+    .hero-bg-circle::before {
+      content: '';
+      position: absolute;
+      inset: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(184,121,66,0.05);
+    }
+
+    .hero-top-label {
+      position: absolute;
+      top: 80px;
+      right: 5%;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    .hero-index {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--copper);
+      margin-bottom: 32px;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 700;
+      line-height: 0.95;
+      color: var(--white);
+      letter-spacing: -2px;
+      margin-bottom: 36px;
+      max-width: 800px;
+    }
+
+    .hero h1 span {
+      color: var(--copper-light);
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.45);
+      max-width: 480px;
+      margin-bottom: 48px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-copper {
+      background: var(--copper);
+      color: var(--white);
+      border: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 15px 32px;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .btn-copper:hover {
+      background: var(--copper-light);
+    }
+
+    .btn-outline-copper {
+      background: transparent;
+      color: var(--copper-light);
+      border: 1px solid var(--copper);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 15px 32px;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .btn-outline-copper:hover {
+      background: var(--copper-pale);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      right: 5%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-scroll span {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+      writing-mode: vertical-rl;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--copper), transparent);
+    }
+
+    /* STATS */
+    .stats {
+      background: var(--slate-darker);
+      border-top: 1px solid rgba(184,121,66,0.15);
+      border-bottom: 1px solid rgba(184,121,66,0.15);
+      padding: 0 5%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat-i {
+      padding: 28px 20px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .stat-i:last-child { border-right: none; }
+
+    .stat-n {
+      font-family: 'Space Mono', monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--copper-light);
+      display: block;
+      letter-spacing: -1px;
+    }
+
+    .stat-l {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.3);
+      display: block;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    /* SECTIONS */
+    section { padding: 80px 5%; }
+
+    .s-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .s-label::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--copper);
+    }
+
+    .s-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      color: var(--slate-darker);
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .s-title span { color: var(--copper); }
+
+    .s-desc {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text-body);
+      max-width: 580px;
+      margin-bottom: 52px;
+    }
+
+    /* SERVICIOS */
+    .servicios {
+      background: var(--off-white);
+    }
+
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+    }
+
+    .svc-card {
+      background: var(--white);
+      padding: 40px 32px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .svc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--copper);
+      transition: height 0.3s;
+    }
+
+    .svc-card:hover::before {
+      height: 100%;
+    }
+
+    .svc-card:hover {
+      box-shadow: 0 12px 48px rgba(90, 96, 112, 0.1);
+    }
+
+    .svc-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .svc-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--slate-darker);
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .svc-desc {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-body);
+    }
+
+    /* PROCESO */
+    .proceso {
+      background: var(--dark-grey);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proceso::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(184,121,66,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184,121,66,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .proceso .s-title { color: var(--white); }
+    .proceso .s-desc { color: rgba(255,255,255,0.4); }
+
+    .proceso-timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .proceso-timeline::before {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: rgba(184,121,66,0.3);
+    }
+
+    .pt-step {
+      padding: 12px;
+      text-align: center;
+    }
+
+    .pt-dot {
+      width: 36px;
+      height: 36px;
+      background: var(--dark-grey);
+      border: 1px solid var(--copper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pt-dot span {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--copper-light);
+    }
+
+    .pt-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    .pt-desc {
+      font-size: 12px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* PROYECTOS */
+    .proyectos {
+      background: var(--white);
+    }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 280px 240px;
+      gap: 12px;
+    }
+
+    .proj-item {
+      background: var(--light-grey);
+      border: 1px solid var(--mid-grey);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .proj-item:hover {
+      border-color: var(--copper);
+    }
+
+    .proj-item:hover .proj-overlay {
+      opacity: 1;
+    }
+
+    .proj-item:nth-child(1) { grid-column: span 7; }
+    .proj-item:nth-child(2) { grid-column: span 5; }
+    .proj-item:nth-child(3) { grid-column: span 4; }
+    .proj-item:nth-child(4) { grid-column: span 4; }
+    .proj-item:nth-child(5) { grid-column: span 4; }
+
+    .proj-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28,32,40,0.7) 0%, transparent 60%);
+      opacity: 0.4;
+      transition: opacity 0.3s;
+    }
+
+    .proj-placeholder {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: rgba(90,96,112,0.4);
+      text-transform: uppercase;
+    }
+
+    .proj-label {
+      position: relative;
+      z-index: 1;
+    }
+
+    .proj-type {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--copper-light);
+      margin-bottom: 4px;
+    }
+
+    .proj-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    /* VALORES */
+    .valores {
+      background: var(--slate-darker);
+      padding: 80px 5%;
+    }
+
+    .valores .s-title { color: var(--white); }
+    .valores .s-desc { color: rgba(255,255,255,0.4); }
+
+    .val-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid rgba(184,121,66,0.15);
+    }
+
+    .val-item {
+      padding: 36px 28px;
+      border-right: 1px solid rgba(184,121,66,0.15);
+      transition: all 0.25s;
+    }
+
+    .val-item:last-child { border-right: none; }
+
+    .val-item:hover {
+      background: rgba(184,121,66,0.05);
+    }
+
+    .val-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 36px;
+      font-weight: 700;
+      color: rgba(184,121,66,0.2);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .val-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: -0.3px;
+      margin-bottom: 10px;
+    }
+
+    .val-desc {
+      font-size: 13px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* TESTIMONIOS */
+    .testimonios {
+      background: var(--off-white);
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .testi-card {
+      background: var(--white);
+      border: 1px solid var(--mid-grey);
+      padding: 32px;
+      position: relative;
+    }
+
+    .testi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(to right, var(--copper), transparent);
+    }
+
+    .testi-text {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-body);
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .testi-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-darker);
+      letter-spacing: -0.2px;
+    }
+
+    .testi-proj {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      color: var(--copper);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* CTA */
+    .cta-section {
+      background: var(--dark-grey);
+      padding: 100px 5%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(184,121,66,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184,121,66,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .cta-section .s-label { justify-content: center; position: relative; z-index: 1; }
+
+    .cta-section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-section h2 span { color: var(--copper-light); }
+
+    .cta-section p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 48px;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.75;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-btn-wrap {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-wa-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--copper);
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 17px 36px;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .btn-wa-cta:hover {
+      background: var(--copper-light);
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #111318;
+      border-top: 1px solid rgba(184,121,66,0.12);
+      padding: 36px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-logo span { color: var(--copper); }
+
+    .footer-text {
+      font-size: 11px;
+      color: rgba(255,255,255,0.2);
+    }
+
+    .footer-wa {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--copper);
+      text-decoration: none;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-tagline { display: none; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat-i:nth-child(2) { border-right: none; }
+      .svc-grid { grid-template-columns: 1fr; gap: 2px; }
+      .proceso-timeline { grid-template-columns: repeat(2, 1fr); }
+      .proceso-timeline::before { display: none; }
+      .proj-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .proj-item { aspect-ratio: 16/9; }
+      .proj-item { grid-column: span 1 !important; }
+      .val-grid { grid-template-columns: repeat(2, 1fr); }
+      .val-item:nth-child(2) { border-right: none; }
+      .testi-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">CO<span>.</span>ARQ</div>
+    <div class="nav-right">
+      <span class="nav-tagline">Arquitectura y Diseño</span>
+      <a href="https://wa.me/595981410560" class="nav-cta" target="_blank">Contactar</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-bg-circle"></div>
+    <div class="hero-top-label">Asuncion — Paraguay — 2026</div>
+
+    <div class="hero-index">01 / Arquitectura de autor</div>
+    <h1>Arquitectura que<br><span>transforma.</span></h1>
+    <p class="hero-desc">
+      Diseñamos proyectos residenciales y comerciales que equilibran forma, funcion y contexto.
+      Cada obra es un dialogo entre quien la habita y el espacio que le damos vida.
+    </p>
+    <div class="hero-btns">
+      <a href="https://wa.me/595981410560" class="btn-copper" target="_blank">Hablar con Nosotros</a>
+      <a href="#servicios" class="btn-outline-copper">Ver Proyectos</a>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-i">
+      <span class="stat-n">+80</span>
+      <span class="stat-l">Proyectos entregados</span>
+    </div>
+    <div class="stat-i">
+      <span class="stat-n">10+</span>
+      <span class="stat-l">Anos de trayectoria</span>
+    </div>
+    <div class="stat-i">
+      <span class="stat-n">4.5K</span>
+      <span class="stat-l">Seguidores IG</span>
+    </div>
+    <div class="stat-i">
+      <span class="stat-n">3</span>
+      <span class="stat-l">Arquitectos del equipo</span>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <section class="servicios" id="servicios">
+    <div class="s-label">Servicios</div>
+    <h2 class="s-title">Lo que <span>diseñamos</span></h2>
+    <p class="s-desc">Proyectos a medida donde la arquitectura responde a quien la usa, al entorno que la rodea y a la estetica que la distingue.</p>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-num">01 / Residencial</div>
+        <div class="svc-title">Arquitectura Residencial</div>
+        <p class="svc-desc">Casas y apartamentos diseñados desde el primer boceto hasta la entrega de llaves. Proyectos que equilibran habitabilidad, estetica y eficiencia constructiva.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">02 / Comercial</div>
+        <div class="svc-title">Espacios Comerciales</div>
+        <p class="svc-desc">Locales, oficinas, restaurantes y showrooms. Diseñamos la experiencia espacial que tu marca necesita para diferenciarse en el mercado.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">03 / Reforma</div>
+        <div class="svc-title">Reformas y Ampliaciones</div>
+        <p class="svc-desc">Transformamos espacios existentes respetando su historia mientras los actualizamos. Diagnostico completo, proyecto de reforma y seguimiento de obra.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">04 / Render</div>
+        <div class="svc-title">Visualizacion 3D y Renders</div>
+        <p class="svc-desc">Renders fotorrealistas para que visualices tu proyecto antes de construir. Presentaciones para clientes, permisos o inversores.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">05 / Direccion</div>
+        <div class="svc-title">Direccion de Obra</div>
+        <p class="svc-desc">Supervision tecnica durante la construccion para asegurar que el proyecto se ejecute exactamente como fue diseñado. Control de calidad y plazos.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">06 / Permiso</div>
+        <div class="svc-title">Tramites y Habilitaciones</div>
+        <p class="svc-desc">Gestion de planos municipales, habilitaciones y tramites ante la SENAVITAT. Te acompañamos en el proceso burocrático de principio a fin.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="proceso">
+    <div class="s-label">Metodologia</div>
+    <h2 class="s-title" style="color: var(--white);">Nuestro proceso</h2>
+    <p class="s-desc">Cinco fases que convierten tu brief en una obra construida con precision y coherencia.</p>
+    <div class="proceso-timeline">
+      <div class="pt-step">
+        <div class="pt-dot"><span>01</span></div>
+        <div class="pt-title">Brief</div>
+        <p class="pt-desc">Escuchamos tus objetivos, restricciones y vision.</p>
+      </div>
+      <div class="pt-step">
+        <div class="pt-dot"><span>02</span></div>
+        <div class="pt-title">Concepto</div>
+        <p class="pt-desc">Desarrollamos la propuesta conceptual y partido arquitectonico.</p>
+      </div>
+      <div class="pt-step">
+        <div class="pt-dot"><span>03</span></div>
+        <div class="pt-title">Proyecto</div>
+        <p class="pt-desc">Planos, renders y especificaciones tecnicas completas.</p>
+      </div>
+      <div class="pt-step">
+        <div class="pt-dot"><span>04</span></div>
+        <div class="pt-title">Tramite</div>
+        <p class="pt-desc">Permisos municipales y habilitaciones gestionados por nosotros.</p>
+      </div>
+      <div class="pt-step">
+        <div class="pt-dot"><span>05</span></div>
+        <div class="pt-title">Obra</div>
+        <p class="pt-desc">Direccion y supervision hasta la entrega final del proyecto.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section class="proyectos">
+    <div class="s-label">Portfolio</div>
+    <h2 class="s-title">Proyectos <span>seleccionados</span></h2>
+    <p class="s-desc">Una muestra de los proyectos que definen nuestra linea de trabajo.</p>
+    <div class="proj-grid">
+      <div class="proj-item">
+        <div class="proj-overlay"></div>
+        <div class="proj-placeholder">Casa Lomas Sur</div>
+        <div class="proj-label">
+          <div class="proj-type">Residencial</div>
+          <div class="proj-name">Vivienda unifamiliar, Lomas Sur</div>
+        </div>
+      </div>
+      <div class="proj-item">
+        <div class="proj-overlay"></div>
+        <div class="proj-placeholder">Oficina Mariano</div>
+        <div class="proj-label">
+          <div class="proj-type">Comercial</div>
+          <div class="proj-name">Oficinas Corporativas</div>
+        </div>
+      </div>
+      <div class="proj-item">
+        <div class="proj-overlay"></div>
+        <div class="proj-placeholder">Dpto Carmelitas</div>
+        <div class="proj-label">
+          <div class="proj-type">Reforma</div>
+          <div class="proj-name">Reforma dpto Carmelitas</div>
+        </div>
+      </div>
+      <div class="proj-item">
+        <div class="proj-overlay"></div>
+        <div class="proj-placeholder">Showroom</div>
+        <div class="proj-label">
+          <div class="proj-type">Comercial</div>
+          <div class="proj-name">Showroom industria</div>
+        </div>
+      </div>
+      <div class="proj-item">
+        <div class="proj-overlay"></div>
+        <div class="proj-placeholder">Casa Punta</div>
+        <div class="proj-label">
+          <div class="proj-type">Residencial</div>
+          <div class="proj-name">Casa en Punta Kara</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALORES -->
+  <section class="valores">
+    <div class="s-label">Filosofia</div>
+    <h2 class="s-title" style="color: var(--white);">Cuatro principios que<br>guian cada <span style="color:var(--copper-light)">proyecto</span></h2>
+    <p class="s-desc">No diseñamos desde modas. Diseñamos desde la logica del espacio, la permanencia del material y la experiencia del usuario.</p>
+    <div class="val-grid">
+      <div class="val-item">
+        <div class="val-num">01</div>
+        <div class="val-title">Funcion primero</div>
+        <p class="val-desc">Un espacio bello que no funciona es solo una foto. Diseñamos para que las personas vivan y trabajen bien.</p>
+      </div>
+      <div class="val-item">
+        <div class="val-num">02</div>
+        <div class="val-title">Materiales honestos</div>
+        <p class="val-desc">Concreto, madera, acero y vidrio sin disfraces. La materialidad bien resuelta no necesita ornamentos.</p>
+      </div>
+      <div class="val-item">
+        <div class="val-num">03</div>
+        <div class="val-title">Contexto y lugar</div>
+        <p class="val-desc">Cada proyecto dialoga con su entorno. El clima, la orientacion y el tejido urbano no son obstaculos, son el punto de partida.</p>
+      </div>
+      <div class="val-item">
+        <div class="val-num">04</div>
+        <div class="val-title">Proceso transparente</div>
+        <p class="val-desc">Costos claros, plazos reales y comunicacion directa. Construimos confianza antes de construir edificios.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="testimonios">
+    <div class="s-label">Clientes</div>
+    <h2 class="s-title">Proyectos que <span>viven</span></h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p class="testi-text">"El proceso fue sorprendentemente claro. Desde el primer boceto hasta la entrega, siempre supe exactamente en que etapa estabamos y por que."</p>
+        <div class="testi-name">Roberto y Ana Estigarribia</div>
+        <div class="testi-proj">Casa familiar, Asuncion</div>
+      </div>
+      <div class="testi-card">
+        <p class="testi-text">"Necesitabamos un showroom que reflejara nuestra marca sin caer en lo convencional. CO ARQ entendio exactamente lo que buscabamos y lo ejecuto con precision."</p>
+        <div class="testi-name">Grupo Industriak SRL</div>
+        <div class="testi-proj">Espacio comercial</div>
+      </div>
+      <div class="testi-card">
+        <p class="testi-text">"Los renders que hicieron nos permitieron conseguir la inversion que necesitabamos. El proyecto se veia tan real que los inversores confiaron desde la primera presentacion."</p>
+        <div class="testi-name">Desarrolladora Asuncion Norte</div>
+        <div class="testi-proj">Proyecto de inversion</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="s-label">Empezar</div>
+    <h2>Tu proyecto<br>empieza con<br><span>una conversacion.</span></h2>
+    <p>Contanos lo que tenes en mente. Evaluamos el proyecto sin costo y te decimos con honestidad si podemos trabajar juntos.</p>
+    <div class="cta-btn-wrap">
+      <a href="https://wa.me/595981410560" class="btn-wa-cta" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Contactar por WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">CO<span>.</span>ARQ</div>
+    <div class="footer-text">© 2026 CO ARQ Arquitectura y Diseño. Asuncion, Paraguay.</div>
+    <a href="https://wa.me/595981410560" class="footer-wa" target="_blank">+595 981 410 560</a>
+  </footer>
+
+</body>
+</html>
